@@ -286,25 +286,28 @@ aside {
   border-radius: 0;
   /* 花生形：两段椭圆的并集，宽处为双耳、中段内凹 */
   clip-path: url(#table-shape);
-  border: 1px solid #c9a870;
+  border: 1px solid #a98c5c;
   box-sizing: border-box;
   /* 包边：整圈都吃到光，不再是上半亮、下半黑 */
-  /* 暗铜主体，亮线只在边缘 */
+  /* 铜面不再是整条亮金：中段压暗，只有上下缘见光 */
   background: linear-gradient(
     180deg,
-    #8a7455 0,
-    #75613f 18%,
-    #67543a 48%,
-    #6f5b41 78%,
-    #856f50 100%
+    #8d7757 0%,
+    #6a573d 11%,
+    #4a3c2b 38%,
+    #3a2f22 62%,
+    #5b4a35 86%,
+    #7d6748 100%
   );
   /* 轮廓裁剪后 box-shadow 会被切掉，改用 drop-shadow 跟随剪影 */
   filter: drop-shadow(0 2px 0 #4a3a2b) drop-shadow(0 5px 0 #1d1712)
     drop-shadow(0 10px 9px #0009) drop-shadow(0 20px 24px #0007);
   box-shadow:
-    inset 0 0 0 2px #1b1510a6,
-    inset 0 2px 5px #ffe1b426,
-    inset 0 -2px 7px #0000008c;
+    inset 0 0 0 1px #12100b99,
+    inset 0 0 0 3px #0000004d,
+    inset 0 3px 5px #ffe1b41f,
+    inset 0 -4px 9px #000000a6,
+    inset 0 0 16px #00000080;
   padding: 11px;
 }
 /* 描边内侧的虚线：改用内阴影，才能贴合花生形轮廓 */

@@ -258,6 +258,14 @@ function Table({ g }: { g: Game }) {
   const highlight = highlightFor(g);
   return (
     <section className="table-stage" aria-label="六人牌桌">
+      {/* 花生形牌桌轮廓：objectBoundingBox 保证任意尺寸等比缩放 */}
+      <svg className="shape-defs" width="0" height="0" aria-hidden="true">
+        <defs>
+          <clipPath id="table-shape" clipPathUnits="objectBoundingBox">
+            <path d="M0.5,0.227 A0.272,0.5 0 1,0 0.5,0.773 A0.272,0.5 0 1,0 0.5,0.227 Z" />
+          </clipPath>
+        </defs>
+      </svg>
       <div className="table-meta">
         <span className="status-dot" />
         {g.done ? "本手结束" : "牌局进行中"}

@@ -283,32 +283,38 @@ aside {
 .table-rim {
   position: absolute;
   inset: 18% 6.7% 16%;
-  border-radius: 46% / 50%;
+  border-radius: 0;
+  /* 花生形：两段椭圆的并集，宽处为双耳、中段内凹 */
+  clip-path: url(#table-shape);
+  border: 1px solid #8f7652;
+  box-sizing: border-box;
   background: linear-gradient(
     179deg,
-    #837157 0,
-    #695846 2%,
-    #40362c 6%,
-    #25211e 20%,
-    #191715 70%,
-    #3d3126 93%,
-    #100f0e
+    #8d7a5d 0,
+    #7a6750 2%,
+    #5a4a38 7%,
+    #3a3026 20%,
+    #2a241d 50%,
+    #322a22 78%,
+    #4b3d2f 93%,
+    #231d18 100%
   );
+  /* 轮廓裁剪后 box-shadow 会被切掉，改用 drop-shadow 跟随剪影 */
+  filter: drop-shadow(0 2px 0 #4a3a2b) drop-shadow(0 5px 0 #1d1712)
+    drop-shadow(0 10px 9px #0009) drop-shadow(0 20px 24px #0007);
   box-shadow:
-    0 0 0 1px #8f7652,
-    0 3px 0 1px #32251c,
-    0 7px 0 1px #15110e,
-    0 12px 13px #0009,
-    0 25px 32px #0007,
-    inset 0 2px 5px #cfb78e52;
-  padding: 12px;
+    inset 0 0 0 1px #b9976a5c,
+    inset 0 2px 6px #cfb78e52,
+    inset 0 -3px 8px #00000080;
+  padding: 17px;
 }
+/* 描边内侧的虚线：改用内阴影，才能贴合花生形轮廓 */
 .table-rim:before {
   content: "";
   position: absolute;
   inset: 4px;
-  border: 1px dashed #ab957152;
-  border-radius: inherit;
+  clip-path: url(#table-shape);
+  box-shadow: inset 0 0 0 1px #ab957152;
 }
 .felt {
   height: 100%;
@@ -328,11 +334,10 @@ aside {
 .inlay {
   position: absolute;
   inset: 8%;
-  border: 1px solid #c093663d;
-  border-radius: inherit;
+  clip-path: url(#table-shape);
   box-shadow:
-    0 0 0 3px #5e323200,
-    0 0 0 4px #ce9c6b21;
+    inset 0 0 0 1px #c093663d,
+    inset 0 0 0 4px #ce9c6b21;
 }
 .felt-stripe {
   position: absolute;
@@ -361,7 +366,7 @@ aside {
 .board {
   position: absolute;
   left: 50%;
-  top: 50.8%;
+  top: 53%;
   transform: translate(-50%, -50%);
   text-align: center;
   display: grid;
@@ -1041,6 +1046,16 @@ input[type="range"] {
     padding-bottom: 12px;
   }
 }
+/* 手机竖屏：容器比宽还高，花生形会被拉成"盾牌"，回退为椭圆 */
+@media (max-width: 560px) {
+  .table-rim,
+  .table-rim:before,
+  .inlay {
+    clip-path: none;
+    border-radius: 46% / 50%;
+  }
+}
+
 @media (max-width: 560px) {
   header {
     height: 60px;

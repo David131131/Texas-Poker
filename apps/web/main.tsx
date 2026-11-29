@@ -113,20 +113,54 @@ function Emblem({ small = false }: { small?: boolean }) {
     </svg>
   );
 }
-function Card({ id }: { id: number }) {
-  const suit = suitOf(id),
-    rank = rankOf(id) === 10 ? "10" : rankMarks[id % 13];
+type CardState = "active" | "dim";
+
+/** 图表式极简牌面：白卡 + 粗体无衬线点数 + 角标花色，10 显示为 T */
+function Card({ id, state }: { id: number; state?: CardState }) {
+  const suit = suitOf(id);
+  const rank = rankMarks[id % 13]; // 10 → "T"
   return (
     <span
-      className={"card " + (suit === 1 || suit === 3 ? "red" : "")}
-      aria-label={rank + suitMarks[suit]}
+      className={
+        "card " +
+        (suit === 1 || suit === 3 ? "red " : "") +
+        (state ?? "")
+      }
+      aria-label={rankOf(id) + suitMarks[suit]}
     >
       <b>{rank}</b>
       <i>{suitMarks[suit]}</i>
-      <strong>{suitMarks[suit]}</strong>
-      <em>{rank}</em>
     </span>
   );
+}
+
+/** 从 5~7 张里挑出最强的 5 张，用于成牌高亮 */
+function bestFive(cards: number[]): Set<number> {
+  if (cards.length <= 5) return new Set(cards);
+  let bestScore = -1;
+  let best: number[] = cards.slice(0, 5);
+  const n = cards.length;
+  for (let a = 0; a < n - 4; a++)
+    for (let b = a + 1; b < n - 3; b++)
+      for (let c = b + 1; c < n - 2; c++)
+        for (let d = c + 1; d < n - 1; d++)
+          for (let e = d + 1; e < n; e++) {
+            const five = [cards[a], cards[b], cards[c], cards[d], cards[e]];
+            const score = evaluate(five);
+            if (score > bestScore) {
+              bestScore = score;
+              best = five;
+            }
+          }
+  return new Set(best);
+}
+
+/** 本手结束后，标出参与成牌的五张；其余置灰 */
+function highlightFor(g: Game): Set<number> | null {
+  const me = g.seats[0];
+  if (!g.done || g.board.length !== 5 || me.folded || me.hole.length !== 2)
+    return null;
+  return bestFive([...me.hole, ...g.board]);
 }
 function HandLabel({ g }: { g: Game }) {
   const hole = g.seats[0].hole;
@@ -219,6 +253,7 @@ function BetChips({ amount, id }: { amount: number; id: number }) {
   );
 }
 function Table({ g }: { g: Game }) {
+  const highlight = highlightFor(g);
   return (
     <section className="table-stage" aria-label="六人牌桌">
       <div className="table-meta">
@@ -245,7 +280,17 @@ function Table({ g }: { g: Game }) {
         <div className="community">
           {Array.from({ length: 5 }, (_, i) =>
             g.board[i] !== undefined ? (
-              <Card id={g.board[i]} key={g.hand + "-" + i} />
+              <Card
+                id={g.board[i]}
+                key={g.hand + "-" + i}
+                state={
+                  highlight
+                    ? highlight.has(g.board[i])
+                      ? "active"
+                      : "dim"
+                    : undefined
+                }
+              />
             ) : (
               <span className="empty-card" key={i}>
                 ♢
@@ -301,6 +346,7 @@ function App() {
     logEnd = useRef<HTMLDivElement>(null);
   const myTurn = !g.done && g.actor === 0,
     legal = !g.done ? limits(g) : null;
+  const highlight = highlightFor(g);
   const sessionOver =
     g.done &&
     (g.seats[0].stack === 0 || g.seats.filter((s) => s.stack > 0).length < 2);
@@ -491,7 +537,17 @@ function App() {
                 <span className="filigree" />{" "}
                 <div className="pocket" key={g.hand}>
                   {g.seats[0].hole.map((c) => (
-                    <Card key={c} id={c} />
+                    <Card
+                      key={c}
+                      id={c}
+                      state={
+                        highlight
+                          ? highlight.has(c)
+                            ? "active"
+                            : "dim"
+                          : undefined
+                      }
+                    />
                   ))}
                 </div>
                 <span className="filigree" />

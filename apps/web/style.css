@@ -412,6 +412,8 @@ aside {
 .community .card {
   width: clamp(32px, 3.3vw, 55px);
   height: clamp(43px, 4.45vw, 76px);
+}
+.empty-card {
   border-radius: 4px;
 }
 .empty-card {
@@ -701,62 +703,55 @@ aside {
   padding: 1px 0 4px;
   min-height: 94px;
 }
+/* ---- 牌面 v2：图表式极简（白卡 + 粗体无衬线点数 + 角标花色）---- */
 .card {
   position: relative;
-  display: inline-block;
+  display: inline-flex;
+  flex-direction: column;
+  align-items: flex-start;
   isolation: isolate;
   overflow: hidden;
-  background: linear-gradient(125deg, #fcf4df 0%, #efe2c8 70%, #ddcbac);
-  border: 1px solid #ebd8b7;
-  box-shadow: 0 3px 6px #0005;
-  color: #282624;
-  font-family: Georgia, "Times New Roman", serif;
+  background: #fbfaf7;
+  border: 1px solid #0000001a;
+  box-shadow: 0 6px 14px #00000073;
+  color: #17171a;
   text-align: left;
-  border-radius: 5px;
+  border-radius: 11% / 8%;
+  padding: 7.5% 0 0 10%;
   container-type: inline-size;
   animation: deal 0.3s ease-out backwards;
 }
-.card:before {
-  content: "";
-  position: absolute;
-  inset: 4px;
-  border: 1px solid #a890672e;
-  border-radius: 2px;
-  z-index: -1;
-}
 .card.red {
-  color: #9a3940;
-}
-.card b,
-.card i,
-.card em,
-.card strong {
-  position: absolute;
-  line-height: 0.93;
-  font-style: normal;
+  color: #e03a3a;
 }
 .card b {
-  left: 9%;
-  top: 7%;
-  font-size: 39cqw;
-  font-weight: 600;
+  display: block;
+  font-family:
+    -apple-system, BlinkMacSystemFont, "Helvetica Neue", "PingFang SC", Arial,
+    sans-serif;
+  font-size: 52cqw;
+  font-weight: 800;
+  line-height: 0.9;
+  letter-spacing: -0.03em;
 }
 .card i {
-  left: 10%;
-  top: 34%;
-  font-size: 22cqw;
+  font-style: normal;
+  font-size: 23cqw;
+  line-height: 1;
+  margin-top: 4.5cqw;
 }
-.card strong {
-  font-size: 62cqw;
-  right: 8%;
-  top: 31%;
-  font-weight: 400;
+/* 不参与成牌 */
+.card.dim {
+  opacity: 0.3;
+  filter: grayscale(0.6);
 }
-.card em {
-  right: 8%;
-  bottom: 6%;
-  transform: rotate(180deg);
-  font-size: 22cqw;
+/* 参与最佳五张 */
+.card.active {
+  border-color: #f0b357e6;
+  box-shadow:
+    0 0 0 1px #f0b3578c,
+    0 0 16px #f0b35759,
+    0 6px 14px #00000073;
 }
 .pocket .card {
   width: 62px;

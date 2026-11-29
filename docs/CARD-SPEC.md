@@ -1,8 +1,10 @@
-# Texas-Poker 牌面设计规范 v3.0
+# Texas-Poker 牌面设计规范 v3.1
 
-> 依据参考图（Poker Hand Rankings 图表）第三次校正版式：
+> 依据参考图（Poker Hand Rankings 图表）校正版式：
 > **花色在右上角，点数在左下角，两者都放大到接近参考图的比例。**
-> 取代 v2 的"点数与花色同处左上角"，也取代 v1 的"亚麻纹理 + 烫金边"。
+> v3.1：**10 显示为两位数字 `10`，不再使用 `T`**（参考图用 T 是为了压窄卡宽，但中文用户容易误读）。
+
+![](card-spec.jpg)
 
 ![牌面规范样张](card-spec.jpg)
 
@@ -33,7 +35,7 @@
 
 | 项 | 规则 |
 |---|---|
-| 10 | 写作 **`T`**（参考图做法，卡宽更窄、更整齐） |
+| 10 | **两位数字 `10`**，字号单独降到 `0.60W`、字距 `-0.07em`；其余 12 个点数用单字符 |
 | 字母 | `A K Q J` 全大写 |
 | 红 | ♥ ♦ → `#E03A3A` |
 | 黑 | ♠ ♣ → `#17171A` |
@@ -105,6 +107,12 @@
   letter-spacing: -0.05em;
 }
 
+/* 10 是两字符，收窄字号避免顶到卡边 */
+.card.ten b {
+  font-size: 60cqw;
+  letter-spacing: -0.07em;
+}
+
 /* 花色：右上角 */
 .card i {
   position: absolute;
@@ -128,9 +136,9 @@ type CardState = "active" | "dim";
 
 function Card({ id, state }: { id: number; state?: CardState }) {
   const suit = suitOf(id);
-  const rank = rankMarks[id % 13];        // 10 → "T"
+  const rank = rankOf(id) === 10 ? "10" : rankMarks[id % 13];
   return (
-    <span className={...} aria-label={rankOf(id) + suitMarks[suit]}>
+    <span className={... + (rank.length > 1 ? "ten " : "")} aria-label={rankOf(id) + suitMarks[suit]}>
       <b>{rank}</b>
       <i>{suitMarks[suit]}</i>
     </span>
@@ -149,6 +157,7 @@ function Card({ id, state }: { id: number; state?: CardState }) {
 | v1 | 亚麻纹理 + 烫金边 + 衬线字 + 中间大花色 | 像扑克插画，信息密度低，需要 52 张贴图 |
 | v2 | 白卡，点数与花色**都在左上角**（上下排列） | 版面重心偏一侧，右下大片空白 |
 | **v3** | 花色**右上**、点数**左下**，双双放大 | 对齐参考图，两个对角互相平衡，缩小后仍可读 |
+| **v3.1** | 同上，但 **10 改用两位数字**（不再用 T） | `T` 对中文用户不够直观；`10` 需单独收窄到 0.60W 才不溢出 |
 
 ---
 
@@ -179,7 +188,7 @@ function Card({ id, state }: { id: number; state?: CardState }) {
 
 - [ ] 1440 / 1024 / 390 三个宽度下，点数与花色都清晰可辨
 - [ ] 花色永远在右上、点数永远在左下，且两者不重叠
-- [ ] `T` 正确显示为 10，不出现 `10` 与 `T` 混用
+- [ ] 10 显示为两位数字 `10`，且不溢出卡宽（重点回归项）
 - [ ] 点数不被卡片下边缘裁切（重点回归项）
 - [ ] 任意牌型下 `active` 恰好 5 张
 - [ ] 不引入任何图片资源，无 `background-image` 依赖

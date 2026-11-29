@@ -734,6 +734,12 @@ aside {
   line-height: 1;
   letter-spacing: -0.05em;
 }
+/* 10：两字符，收窄字号并压缩字距，避免顶到卡边 */
+.card.ten b {
+  font-size: 60cqw;
+  letter-spacing: -0.07em;
+}
+
 /* 花色：右上角 */
 .card i {
   position: absolute;

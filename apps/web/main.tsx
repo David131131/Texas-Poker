@@ -118,12 +118,14 @@ type CardState = "active" | "dim";
 /** 图表式极简牌面：白卡 + 粗体无衬线点数 + 角标花色，10 显示为 T */
 function Card({ id, state }: { id: number; state?: CardState }) {
   const suit = suitOf(id);
-  const rank = rankMarks[id % 13]; // 10 → "T"
+  // 10 必须写成 "10"（不用 T），两字符需要单独收窄字号
+  const rank = rankOf(id) === 10 ? "10" : rankMarks[id % 13];
   return (
     <span
       className={
         "card " +
         (suit === 1 || suit === 3 ? "red " : "") +
+        (rank.length > 1 ? "ten " : "") +
         (state ?? "")
       }
       aria-label={rankOf(id) + suitMarks[suit]}

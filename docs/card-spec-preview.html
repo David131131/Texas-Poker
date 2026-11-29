@@ -54,6 +54,10 @@
     letter-spacing:-.05em;
     font-variant-numeric:tabular-nums;
   }
+  .card .rank.ten{
+    font-size:calc(var(--w) * 0.60);
+    letter-spacing:-.07em;
+  }
   .card .suit{
     position:absolute;
     top:4.5%;
@@ -103,11 +107,11 @@
       <div class="card s-lg black"><span class="rank">K</span><span class="suit">♠</span></div>
       <div class="card s-lg red"><span class="rank">Q</span><span class="suit">♦</span></div>
       <div class="card s-lg black"><span class="rank">J</span><span class="suit">♣</span></div>
-      <div class="card s-lg red"><span class="rank">T</span><span class="suit">♥</span></div>
+      <div class="card s-lg red"><span class="rank ten">10</span><span class="suit">♥</span></div>
       <div class="card s-lg black"><span class="rank">9</span><span class="suit">♠</span></div>
       <div class="card s-lg red"><span class="rank">2</span><span class="suit">♦</span></div>
     </div>
-    <div class="caption">纯白卡身 · 花色在右上角 · 大号点数在左下角 · 10 写作 T · 无纹理无描金</div>
+    <div class="caption">纯白卡身 · 花色在右上角 · 大号点数在左下角 · 10 用两位数字 · 无纹理无描金</div>
   </section>
 
   <div class="divider"></div>
@@ -128,7 +132,7 @@
   <section>
     <div class="label">03 — 实战：公共牌 + 手牌（成牌高亮）</div>
     <div class="board-row" style="margin-bottom:14px">
-      <div class="card s-md black active"><span class="rank">T</span><span class="suit">♠</span></div>
+      <div class="card s-md black active"><span class="rank ten">10</span><span class="suit">♠</span></div>
       <div class="card s-md red active"><span class="rank">J</span><span class="suit">♥</span></div>
       <div class="card s-md black dim"><span class="rank">6</span><span class="suit">♣</span></div>
       <div class="card s-md red"><span class="rank">4</span><span class="suit">♦</span></div>

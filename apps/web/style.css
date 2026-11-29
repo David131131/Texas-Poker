@@ -305,7 +305,7 @@ aside {
     inset 0 0 0 2px #1b1510a6,
     inset 0 2px 5px #ffe1b426,
     inset 0 -2px 7px #0000008c;
-  padding: 20px;
+  padding: 11px;
 }
 /* 描边内侧的虚线：改用内阴影，才能贴合花生形轮廓 */
 .table-rim:before {
@@ -318,6 +318,8 @@ aside {
 .felt {
   height: 100%;
   position: relative;
+  /* 必须跟着花生形裁：否则矩形边会在腰部和两端露出直边 */
+  clip-path: url(#table-shape);
   border-radius: inherit;
   overflow: hidden;
   border: 2px solid #241811;
@@ -1050,6 +1052,7 @@ input[type="range"] {
 @media (max-width: 560px) {
   .table-rim,
   .table-rim:before,
+  .felt,
   .inlay {
     clip-path: none;
     border-radius: 46% / 50%;

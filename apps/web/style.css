@@ -282,7 +282,7 @@ aside {
 }
 .table-rim {
   position: absolute;
-  inset: 5% 4% 5%;
+  inset: 12% 4% 11%;
   border-radius: 0;
   /* 花生形：两段椭圆的并集，宽处为双耳、中段内凹 */
   clip-path: url(#table-shape);

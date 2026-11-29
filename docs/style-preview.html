@@ -1,0 +1,405 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Texas-Poker · 四版画风预览</title>
+<style>
+  :root{
+    --page:#0E0E11; --ink:#E9E6DF; --muted:#8A8579; --line:rgba(255,255,255,.10);
+    --mono: ui-monospace, "SF Mono", "IBM Plex Mono", Menlo, monospace;
+    --sans: -apple-system, "Inter", "PingFang SC", "Noto Sans SC", system-ui, sans-serif;
+    --serif: ui-serif, "Playfair Display", Georgia, "Songti SC", "Noto Serif SC", serif;
+    --round: "Baloo 2", "Nunito", "PingFang SC", system-ui, sans-serif;
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0}
+  body{
+    background:var(--page); color:var(--ink); font-family:var(--sans);
+    -webkit-font-smoothing:antialiased; padding:48px 28px 80px;
+  }
+  .wrap{max-width:1080px;margin:0 auto}
+
+  /* ---------- 页头 ---------- */
+  header.page{border-bottom:1px solid var(--line);padding-bottom:26px;margin-bottom:44px}
+  header.page .kicker{font:600 11px/1 var(--mono);letter-spacing:.22em;color:var(--muted);text-transform:uppercase}
+  header.page h1{font:700 clamp(26px,4vw,40px)/1.15 var(--serif);margin:14px 0 10px;letter-spacing:-.01em}
+  header.page p{margin:0;color:var(--muted);font-size:14px;line-height:1.7;max-width:62ch}
+  header.page .note{margin-top:14px;font:500 12px/1.6 var(--mono);color:#6E6A60}
+
+  /* ---------- 每版一个画板 ---------- */
+  .board{
+    border-radius:20px; padding:30px 30px 34px; margin-bottom:36px;
+    border:1px solid var(--line); position:relative; overflow:hidden;
+  }
+  .board-head{display:flex;align-items:baseline;gap:14px;flex-wrap:wrap;margin-bottom:4px}
+  .board-head .tag{
+    font:700 12px/1 var(--mono); padding:7px 11px; border-radius:7px;
+    border:1px solid currentColor; letter-spacing:.08em;
+  }
+  .board-head h2{margin:0;font-size:clamp(20px,2.6vw,28px);letter-spacing:-.01em;font-weight:700}
+  .board-head .sub{margin:0;font-size:13px;opacity:.62;letter-spacing:.02em}
+  .board > .desc{margin:14px 0 26px;font-size:13.5px;line-height:1.75;opacity:.72;max-width:70ch}
+
+  .grid{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+  .grid .full{grid-column:1/-1}
+  @media(max-width:760px){.grid{grid-template-columns:1fr}}
+
+  .panel-title{
+    font:600 10px/1 var(--mono); letter-spacing:.18em; text-transform:uppercase;
+    opacity:.45; margin-bottom:12px;
+  }
+
+  /* ---------- 色板 ---------- */
+  .swatches{display:flex;flex-wrap:wrap;gap:8px}
+  .sw{width:74px}
+  .sw .chip{height:46px;border-radius:8px;border:1px solid rgba(255,255,255,.12)}
+  .sw .hex{font:500 9.5px/1 var(--mono);opacity:.5;margin-top:6px;display:block;letter-spacing:.02em}
+  .sw .nm{font-size:10.5px;opacity:.75;display:block;margin-bottom:3px}
+
+  /* ---------- 字体样本 ---------- */
+  .type-sample .big{font-size:30px;line-height:1.15;letter-spacing:-.02em;margin-bottom:8px}
+  .type-sample .num{font:600 26px/1 var(--mono);font-variant-numeric:tabular-nums;margin-bottom:8px}
+  .type-sample .small{font-size:12.5px;line-height:1.7;opacity:.62}
+
+  /* ---------- 桌面 ---------- */
+  .table-stage{
+    height:250px;border-radius:14px;display:grid;place-items:center;position:relative;overflow:hidden;
+  }
+  .felt{
+    position:relative;width:min(100%,430px);aspect-ratio:16/9;border-radius:50%;
+    display:grid;place-items:center;
+  }
+  .seat{
+    position:absolute;width:34px;height:34px;border-radius:50%;
+    display:grid;place-items:center;font:600 10px/1 var(--mono);
+  }
+  /* 8 个座位环绕 */
+  .s1{top:-4%;left:50%;transform:translateX(-50%)}
+  .s2{top:12%;right:2%}
+  .s3{top:50%;right:-3%;transform:translateY(-50%)}
+  .s4{bottom:12%;right:2%}
+  .s5{bottom:-4%;left:50%;transform:translateX(-50%)}
+  .s6{bottom:12%;left:2%}
+  .s7{top:50%;left:-3%;transform:translateY(-50%)}
+  .s8{top:12%;left:2%}
+
+  .cards{display:flex;gap:6px;position:relative;z-index:3}
+  .card{
+    width:42px;height:60px;border-radius:5px;display:flex;flex-direction:column;
+    justify-content:space-between;padding:4px 5px;font:700 12px/1 var(--mono);
+  }
+  .card .mid{font-size:16px;text-align:center;line-height:1}
+  .card.red{color:#C41E3A}
+  .card.blk{color:#17181A}
+
+  .chips{display:flex;position:absolute;bottom:14%;left:50%;transform:translateX(-50%);z-index:3}
+  .ck{width:18px;height:18px;border-radius:50%;margin-left:-5px;border:1.5px dashed rgba(255,255,255,.55)}
+
+  /* ============ A · Table One ============ */
+  .A{background:#0B0B0C;color:#F5F3EE;--a-accent:#D7263D;--a-gold:#E8B44A}
+  .A .tag{color:#E8B44A}
+  .A .sw .chip{border-color:#2A2A2E}
+  .A .table-stage{background:#0B0B0C;border:1px solid #242428;border-radius:8px;display:block;padding:16px}
+  .A .seatgrid{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+  .A .seatcard{
+    border:1px solid #2A2A2E;border-radius:8px;padding:8px 9px;font:600 10px/1.35 var(--mono);
+    color:#F5F3EE;background:#101012;
+  }
+  .A .seatcard.active{border-color:#E8B44A;box-shadow:0 0 0 1px #E8B44A inset}
+  .A .seatcard .st{display:block;font-size:13px;margin-top:5px;color:#E8B44A}
+  .A .seatcard .nm2{opacity:.5;font-size:9px;letter-spacing:.06em}
+  .A .card{background:#F5F3EE;border:1px solid #2A2A2E;border-radius:8px;width:46px;height:66px}
+  .A .card.red{color:#D7263D}
+  .A .card.blk{color:#0B0B0C}
+  .A .type-sample .big{font-family:var(--sans);font-weight:600}
+
+  /* ============ B · Classic Felt ============ */
+  .B{
+    background:
+      radial-gradient(ellipse 80% 60% at 50% 40%, rgba(255,240,200,.08), transparent 70%),
+      linear-gradient(180deg,#141110,#0A0C0B);
+    color:#F3EFE6;
+  }
+  .B .tag{color:#C8A96A}
+  .B .felt{
+    background:
+      radial-gradient(ellipse at 50% 45%, #14532D 0%, #0B3B22 62%, #072616 100%);
+    border:2px solid #C8A96A;
+    box-shadow: 0 0 34px rgba(200,169,106,.22), inset 0 0 60px rgba(0,0,0,.55);
+  }
+  .B .seat{background:#1A1512;border:1px solid #C8A96A;color:#C8A96A}
+  .B .seat.hero{background:#8C1D2F;border-color:#E3C989;color:#F3EFE6;width:40px;height:40px}
+  .B .card{background:#FBF9F4;border:1px solid rgba(0,0,0,.12);border-radius:6px;
+    box-shadow:inset 0 0 0 1px rgba(255,255,255,.6), 0 3px 8px rgba(0,0,0,.5);
+    font-family:var(--serif)}
+  .B .type-sample .big{font-family:var(--serif);font-weight:700;letter-spacing:0}
+  .B .ck:nth-child(1){background:#E8E4DA}
+  .B .ck:nth-child(2){background:#8C1D2F}
+  .B .ck:nth-child(3){background:#1F6F4A}
+  .B .ck:nth-child(4){background:#2C2A4A}
+  .B .ck:nth-child(5){background:#C8A96A}
+
+  /* ============ C · Noir Room ============ */
+  .C{
+    background:
+      radial-gradient(ellipse 55% 45% at 50% 30%, rgba(240,179,87,.16), transparent 70%),
+      radial-gradient(ellipse at 50% 50%, transparent 34%, #000 100%),
+      #07080A;
+    color:#EDE3D2;
+  }
+  .C .tag{color:#C9A227}
+  .C .panel{
+    background:rgba(255,255,255,.035); border:1px solid rgba(201,162,39,.28);
+    backdrop-filter:blur(12px); border-radius:12px; padding:16px;
+  }
+  .C .panel-title{opacity:.55}
+  .C .felt{
+    background:
+      repeating-linear-gradient(45deg, rgba(201,162,39,.05) 0 2px, transparent 2px 14px),
+      radial-gradient(ellipse at 50% 40%, #3A2624 0%, #26191A 55%, #140D0D 100%);
+    border:1px solid #8B6B4A;
+    box-shadow: 0 22px 60px rgba(0,0,0,.75), inset 0 0 70px rgba(0,0,0,.8);
+  }
+  .C .seat{background:rgba(0,0,0,.55);border:1px solid rgba(240,179,87,.45);color:#F0B357;backdrop-filter:blur(4px)}
+  .C .card{
+    background:linear-gradient(160deg,#F2E7D2,#DFCFB2);border:.5px solid #C9A227;border-radius:4px;
+    font-family:var(--serif);box-shadow:0 8px 18px rgba(0,0,0,.7)
+  }
+  .C .type-sample .big{font-family:var(--serif);font-weight:700;letter-spacing:.02em;color:#F0B357}
+  .C .ck:nth-child(1){background:#7A1F2B}
+  .C .ck:nth-child(2){background:#0F2E24}
+  .C .ck:nth-child(3){background:#C9A227}
+  .C .ck:nth-child(4){background:#EDE3D2}
+  .C .ck:nth-child(5){background:#1B1B22}
+  .C .glow{position:absolute;inset:0;pointer-events:none;
+    background:radial-gradient(ellipse 40% 30% at 50% 8%, rgba(240,179,87,.20), transparent 70%)}
+
+  /* ============ D · Pocket Table ============ */
+  .D{background:#FDF6EC;color:#4A3B32}
+  .D .tag{color:#FF8A65;border-color:#FF8A65}
+  .D .sw .chip{border-color:rgba(74,59,50,.16)}
+  .D .sw .hex,.D .sw .nm{opacity:.62}
+  .D .panel{background:#fff;border:1px solid #F0E2CC;border-radius:18px;padding:16px;
+    box-shadow:0 6px 0 #F0E2CC}
+  .D .felt{
+    background:#7FD1AE;border-radius:26px;aspect-ratio:16/10;
+    box-shadow:0 10px 0 #5FB68F, 0 18px 26px rgba(74,59,50,.16);
+  }
+  .D .seat{background:#FDF6EC;color:#4A3B32;width:32px;height:32px;
+    box-shadow:0 3px 0 #D9C6A8;font-family:var(--round)}
+  .D .seat.hero{background:#FF8A65;color:#fff;box-shadow:0 3px 0 #D9633F;width:38px;height:38px}
+  .D .card{background:#fff;border:2px solid #4A3B32;border-radius:9px;width:44px;height:62px;
+    font-family:var(--round);font-weight:800}
+  .D .ck{border:none;width:20px;height:20px;box-shadow:0 3px 0 rgba(0,0,0,.18)}
+  .D .ck:nth-child(1){background:#FF8A65}
+  .D .ck:nth-child(2){background:#8ECAE6}
+  .D .ck:nth-child(3){background:#FFD166}
+  .D .ck:nth-child(4){background:#EF476F}
+  .D .ck:nth-child(5){background:#06D6A0}
+  .D .type-sample .big{font-family:var(--round);font-weight:800}
+
+  footer.page{margin-top:56px;padding-top:22px;border-top:1px solid var(--line);
+    font-size:12px;line-height:1.8;color:#6E6A60}
+  footer.page code{font-family:var(--mono);font-size:11px;color:#A8A296}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header class="page">
+    <div class="kicker">Texas-Poker · Art Direction Board</div>
+    <h1>四版画风预览</h1>
+    <p>四个方案的美术方向对照。每块画板可独立截图，用于团队评审或对外提案。色值、圆角、字体栈均与 <code>PROJECT-PLANS.md</code> 一一对应。</p>
+    <div class="note">※ 预览页使用系统字体近似替代（离线可用）；正式版按文档接入 Playfair Display / Inter / Noto 系列 / Baloo 2。</div>
+  </header>
+
+  <!-- ================= A ================= -->
+  <section class="board A">
+    <div class="board-head"><span class="tag">A</span><h2>Table One</h2><p class="sub">瑞士极简 · Editorial Minimal</p></div>
+    <p class="desc">像一本高端杂志的内页，而不是赌场。没有椭圆桌、没有纹理、没有阴影，只靠 1px 描边和严格的网格分层。一个人两天能画完。</p>
+
+    <div class="grid">
+      <div class="panel">
+        <div class="panel-title">Palette</div>
+        <div class="swatches">
+          <div class="sw"><span class="nm">Ink</span><div class="chip" style="background:#0B0B0C"></div><span class="hex">#0B0B0C</span></div>
+          <div class="sw"><span class="nm">Paper</span><div class="chip" style="background:#F5F3EE"></div><span class="hex">#F5F3EE</span></div>
+          <div class="sw"><span class="nm">Line</span><div class="chip" style="background:#2A2A2E"></div><span class="hex">#2A2A2E</span></div>
+          <div class="sw"><span class="nm">Heart</span><div class="chip" style="background:#D7263D"></div><span class="hex">#D7263D</span></div>
+          <div class="sw"><span class="nm">Turn</span><div class="chip" style="background:#E8B44A"></div><span class="hex">#E8B44A</span></div>
+        </div>
+      </div>
+      <div class="panel">
+        <div class="panel-title">Typography</div>
+        <div class="type-sample">
+          <div class="big">Texas-Poker</div>
+          <div class="num">12,480</div>
+          <div class="small">Inter 600 / IBM Plex Mono 600 · 等宽数字，筹码跳动不抖位 · 圆角 8px · 无阴影</div>
+        </div>
+      </div>
+      <div class="panel full">
+        <div class="panel-title">Table — 席位卡片网格（不用椭圆桌）</div>
+        <div class="table-stage">
+          <div class="seatgrid">
+            <div class="seatcard active"><span class="nm2">SEAT 1 · YOU</span>Lin<span class="st">1,240</span></div>
+            <div class="seatcard"><span class="nm2">SEAT 2</span>Kai<span class="st">860</span></div>
+            <div class="seatcard"><span class="nm2">SEAT 3</span>Momo<span class="st">2,010</span></div>
+            <div class="seatcard"><span class="nm2">SEAT 4</span>Ryu<span class="st">— fold</span></div>
+            <div class="seatcard"><span class="nm2">SEAT 5 · BTN</span>Ana<span class="st">1,500</span></div>
+            <div class="seatcard"><span class="nm2">SEAT 6</span>Jin<span class="st">990</span></div>
+            <div class="seatcard"><span class="nm2">SEAT 7</span>Yue<span class="st">3,300</span></div>
+            <div class="seatcard"><span class="nm2">SEAT 8</span>Oli<span class="st">720</span></div>
+          </div>
+        </div>
+        <div style="display:flex;gap:6px;margin-top:14px">
+          <div class="card red"><span>A♥</span><span class="mid">♥</span><span>♥A</span></div>
+          <div class="card blk"><span>K♠</span><span class="mid">♠</span><span>♠K</span></div>
+          <div class="card red"><span>10♦</span><span class="mid">♦</span><span>♦10</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= B ================= -->
+  <section class="board B">
+    <div class="board-head"><span class="tag">B</span><h2>Classic Felt</h2><p class="sub">经典赌场 · 深绿毡 + 黄铜 ⭐ 推荐</p></div>
+    <p class="desc">不是拉斯维加斯的霓虹，而是老牌私人会所的木与毡。三材质原则：木、毡、黄铜——除此之外不加任何颜色。这一版的目标是"截图发群里，朋友觉得这是个正经产品"。</p>
+
+    <div class="grid">
+      <div class="panel">
+        <div class="panel-title">Palette</div>
+        <div class="swatches">
+          <div class="sw"><span class="nm">Felt</span><div class="chip" style="background:#14532D"></div><span class="hex">#14532D</span></div>
+          <div class="sw"><span class="nm">Deep</span><div class="chip" style="background:#0B3B22"></div><span class="hex">#0B3B22</span></div>
+          <div class="sw"><span class="nm">Brass</span><div class="chip" style="background:#C8A96A"></div><span class="hex">#C8A96A</span></div>
+          <div class="sw"><span class="nm">Bone</span><div class="chip" style="background:#F3EFE6"></div><span class="hex">#F3EFE6</span></div>
+          <div class="sw"><span class="nm">Blood</span><div class="chip" style="background:#8C1D2F"></div><span class="hex">#8C1D2F</span></div>
+        </div>
+      </div>
+      <div class="panel">
+        <div class="panel-title">Typography</div>
+        <div class="type-sample">
+          <div class="big">Classic Felt</div>
+          <div class="num">12,480</div>
+          <div class="small">Playfair Display 700 标题 / Inter 500 界面 / tabular-nums 数字 · 中文 Noto Serif SC + Noto Sans SC</div>
+        </div>
+        <div class="panel-title" style="margin-top:22px">Chips · 5 / 25 / 100 / 500 / 1000</div>
+        <div class="chips" style="position:static;transform:none;margin-top:2px">
+          <div class="ck"></div><div class="ck"></div><div class="ck"></div><div class="ck"></div><div class="ck"></div>
+        </div>
+      </div>
+      <div class="panel full">
+        <div class="panel-title">Table — 椭圆桌 · 8 席环绕 · 底部英雄位放大</div>
+        <div class="table-stage" style="height:300px">
+          <div class="felt">
+            <div class="seat s1">1</div><div class="seat s2">2</div><div class="seat s3">3</div><div class="seat s4">4</div>
+            <div class="seat hero s5">YOU</div>
+            <div class="seat s6">6</div><div class="seat s7">7</div><div class="seat s8">8</div>
+            <div class="cards">
+              <div class="card red"><span>A♥</span><span class="mid">♥</span><span>♥A</span></div>
+              <div class="card blk"><span>K♠</span><span class="mid">♠</span><span>♠K</span></div>
+            </div>
+            <div class="chips"><div class="ck"></div><div class="ck"></div><div class="ck"></div><div class="ck"></div></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= C ================= -->
+  <section class="board C">
+    <div class="board-head"><span class="tag">C</span><h2>Noir Room</h2><p class="sub">黑色电影 · Art Deco</p></div>
+    <p class="desc">禁酒令时期的地下牌室：一盏吊灯、烟雾、黄铜。暖琥珀主光 + 冷青勾边，所有界面元素都是悬浮玻璃片，绝不使用纯白按钮。</p>
+
+    <div class="grid">
+      <div class="panel">
+        <div class="panel-title">Palette</div>
+        <div class="swatches">
+          <div class="sw"><span class="nm">Noir</span><div class="chip" style="background:#07080A"></div><span class="hex">#07080A</span></div>
+          <div class="sw"><span class="nm">Amber</span><div class="chip" style="background:#F0B357"></div><span class="hex">#F0B357</span></div>
+          <div class="sw"><span class="nm">Brass</span><div class="chip" style="background:#C9A227"></div><span class="hex">#C9A227</span></div>
+          <div class="sw"><span class="nm">Wine</span><div class="chip" style="background:#7A1F2B"></div><span class="hex">#7A1F2B</span></div>
+          <div class="sw"><span class="nm">Ivory</span><div class="chip" style="background:#EDE3D2"></div><span class="hex">#EDE3D2</span></div>
+        </div>
+      </div>
+      <div class="panel">
+        <div class="panel-title">Typography</div>
+        <div class="type-sample">
+          <div class="big">Noir Room</div>
+          <div class="num">12,480</div>
+          <div class="small">Bodoni Moda / Cinzel 标题 · 高对比衬线 · 中文 Noto Serif SC · 玻璃片 rgba(255,255,255,.04) + blur(12px)</div>
+        </div>
+      </div>
+      <div class="panel full" style="position:relative;overflow:hidden">
+        <div class="glow"></div>
+        <div class="panel-title">Table — 琥珀顶光 · 景深 · 镜头微视差</div>
+        <div class="table-stage" style="height:300px;position:relative;z-index:2">
+          <div class="felt">
+            <div class="seat s1">1</div><div class="seat s2">2</div><div class="seat s3">3</div><div class="seat s4">4</div>
+            <div class="seat hero s5">YOU</div>
+            <div class="seat s6">6</div><div class="seat s7">7</div><div class="seat s8">8</div>
+            <div class="cards">
+              <div class="card red"><span>A♥</span><span class="mid">♥</span><span>♥A</span></div>
+              <div class="card blk" style="color:#17181A"><span>K♠</span><span class="mid">♠</span><span>♠K</span></div>
+            </div>
+            <div class="chips"><div class="ck"></div><div class="ck"></div><div class="ck"></div><div class="ck"></div></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= D ================= -->
+  <section class="board D">
+    <div class="board-head"><span class="tag">D</span><h2>Pocket Table</h2><p class="sub">扁平卡通 · Claymorphism</p></div>
+    <p class="desc">像一块奶油蛋糕做的牌桌，忍不住想戳。竖屏优先、6 人桌（8 张脸在手机上会挤成蚂蚁）、单局 3–5 分钟、贴纸代替文字聊天。</p>
+
+    <div class="grid">
+      <div class="panel">
+        <div class="panel-title">Palette</div>
+        <div class="swatches">
+          <div class="sw"><span class="nm">Cream</span><div class="chip" style="background:#FDF6EC"></div><span class="hex">#FDF6EC</span></div>
+          <div class="sw"><span class="nm">Mint</span><div class="chip" style="background:#7FD1AE"></div><span class="hex">#7FD1AE</span></div>
+          <div class="sw"><span class="nm">Coral</span><div class="chip" style="background:#FF8A65"></div><span class="hex">#FF8A65</span></div>
+          <div class="sw"><span class="nm">Cocoa</span><div class="chip" style="background:#4A3B32"></div><span class="hex">#4A3B32</span></div>
+          <div class="sw"><span class="nm">Sky</span><div class="chip" style="background:#8ECAE6"></div><span class="hex">#8ECAE6</span></div>
+        </div>
+      </div>
+      <div class="panel">
+        <div class="panel-title">Typography</div>
+        <div class="type-sample">
+          <div class="big">Pocket Table</div>
+          <div class="num" style="font-family:var(--round)">12,480</div>
+          <div class="small">Baloo 2 / Nunito 800 · 圆润 · 中文 Noto Sans SC 700 · 圆角 20px · 黏土投影 0 6px 0</div>
+        </div>
+        <div class="panel-title" style="margin-top:22px">Chips · 糖果色</div>
+        <div class="chips" style="position:static;transform:none">
+          <div class="ck"></div><div class="ck"></div><div class="ck"></div><div class="ck"></div><div class="ck"></div>
+        </div>
+      </div>
+      <div class="panel full">
+        <div class="panel-title">Table — 竖屏 6 人 · 超大圆角 · 底部三按钮</div>
+        <div class="table-stage" style="height:280px;background:transparent">
+          <div class="felt">
+            <div class="seat s1">1</div><div class="seat s2">2</div><div class="seat s3">3</div>
+            <div class="seat hero s5">YOU</div>
+            <div class="seat s6">4</div><div class="seat s8">5</div>
+            <div class="cards">
+              <div class="card red"><span>A♥</span><span class="mid">♥</span><span>♥A</span></div>
+              <div class="card blk"><span>K♠</span><span class="mid">♠</span><span>♠K</span></div>
+            </div>
+            <div class="chips"><div class="ck"></div><div class="ck"></div><div class="ck"></div></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer class="page">
+    对照文档：<code>docs/PROJECT-PLANS.md</code> · 四版共用同一颗服务端权威引擎，差异只在 UI 与玩法包。· 色值为设计规范，实际实现请以 CSS 变量统一管理。
+  </footer>
+
+</div>
+</body>
+</html>

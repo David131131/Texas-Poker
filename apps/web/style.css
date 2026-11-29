@@ -286,29 +286,37 @@ aside {
   border-radius: 0;
   /* 花生形：两段椭圆的并集，宽处为双耳、中段内凹 */
   clip-path: url(#table-shape);
-  border: 1px solid #a98c5c;
+  border: 1px solid #9a7f5b;
   box-sizing: border-box;
   /* 包边：整圈都吃到光，不再是上半亮、下半黑 */
-  /* 铜面不再是整条亮金：中段压暗，只有上下缘见光 */
+  /* 单向受光：顶部亮、两侧中调、底部沉下去（实测参考图色值） */
   background: linear-gradient(
     180deg,
-    #8d7757 0%,
-    #6a573d 11%,
-    #4a3c2b 38%,
-    #3a2f22 62%,
-    #5b4a35 86%,
-    #7d6748 100%
+    #a58a66 0%,
+    #8c7656 10%,
+    #745f45 30%,
+    #5a4a36 58%,
+    #43362a 84%,
+    #332a21 100%
   );
   /* 轮廓裁剪后 box-shadow 会被切掉，改用 drop-shadow 跟随剪影 */
   filter: drop-shadow(0 2px 0 #4a3a2b) drop-shadow(0 5px 0 #1d1712)
     drop-shadow(0 10px 9px #0009) drop-shadow(0 20px 24px #0007);
   box-shadow:
-    inset 0 0 0 1px #12100b99,
-    inset 0 0 0 3px #0000004d,
-    inset 0 3px 5px #ffe1b41f,
-    inset 0 -4px 9px #000000a6,
-    inset 0 0 16px #00000080;
-  padding: 11px;
+    inset 0 0 0 1px #00000073,
+    inset 0 2px 4px #ffe1b42e,
+    inset 0 -2px 5px #00000073;
+  --rim-w: 16px;
+  padding: var(--rim-w);
+}
+.felt-shade {
+  position: absolute;
+  left: var(--rim-w);
+  top: var(--rim-w);
+  /* 必须显式给宽高：SVG 的 viewBox 是 1:1，height:auto 会按固有比例算成方形 */
+  width: calc(100% - 2 * var(--rim-w));
+  height: calc(100% - 2 * var(--rim-w));
+  pointer-events: none;
 }
 /* 描边内侧的虚线：改用内阴影，才能贴合花生形轮廓 */
 .table-rim:before {
@@ -327,14 +335,14 @@ aside {
   overflow: hidden;
   border: 2px solid #241811;
   box-shadow:
-    inset 0 0 0 1px #8a6f4a8c,
-    inset 0 5px 13px #14090799,
-    0 0 0 1px #aa8c5f80;
+    inset 0 0 0 3px #170d0e,
+    inset 0 0 12px #0b0506d9,
+    0 0 0 1px #aa8c5f4d;
   background:
     radial-gradient(ellipse at 44% 35%, #80504b8c, transparent 70%),
     repeating-linear-gradient(38deg, #e4aaa809 0 1px, transparent 1px 3px),
     repeating-linear-gradient(-38deg, #170b0b1f 0 1px, transparent 1px 3px),
-    radial-gradient(ellipse at 50% 44%, #6f3d3d 0%, #552a2b 62%, #291516 100%);
+    radial-gradient(ellipse at 50% 44%, #7c4747 0%, #5c2f30 46%, #2a1517 84%, #170b0c 100%);
 }
 .inlay {
   position: absolute;
@@ -963,7 +971,7 @@ input[type="range"] {
   width: 100%;
   margin-top: 16px;
   border-radius: 4px;
-  padding: 11px;
+  padding: 12px;
   font-weight: 600;
 }
 @keyframes deal {

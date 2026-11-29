@@ -41,23 +41,25 @@
     background:var(--card);
     border:1px solid rgba(0,0,0,.09);
     border-radius:calc(var(--w) * 0.11);
-    padding:calc(var(--w) * 0.075) calc(var(--w) * 0.1);
-    display:flex;flex-direction:column;align-items:flex-start;
+    padding:0 0 0 calc(var(--w) * 0.05);
+    display:flex;align-items:flex-end;justify-content:flex-start;
     box-shadow:0 10px 24px rgba(0,0,0,.6), inset 0 -1px 0 rgba(0,0,0,.05);
     transition:all .25s cubic-bezier(.16,1,.3,1);
     flex:0 0 auto;
   }
   .card .rank{
-    font-size:calc(var(--w) * 0.52);
+    font-size:calc(var(--w) * 0.78);
     font-weight:800;
-    line-height:.9;
-    letter-spacing:-.03em;
+    line-height:1;
+    letter-spacing:-.05em;
     font-variant-numeric:tabular-nums;
   }
   .card .suit{
-    font-size:calc(var(--w) * 0.23);
+    position:absolute;
+    top:4.5%;
+    right:8%;
+    font-size:calc(var(--w) * 0.33);
     line-height:1;
-    margin-top:calc(var(--w) * 0.045);
   }
   .card.red{color:var(--red)}
   .card.black{color:var(--ink)}
@@ -92,7 +94,7 @@
 <body>
 
   <h1>TEXAS-POKER</h1>
-  <div class="sub">牌 面 规 范 v2 · CARD SPEC</div>
+  <div class="sub">牌 面 规 范 v3 · CARD SPEC</div>
 
   <section>
     <div class="label">01 — 基本形态 <span class="tag">大尺寸 84px</span></div>
@@ -105,7 +107,7 @@
       <div class="card s-lg black"><span class="rank">9</span><span class="suit">♠</span></div>
       <div class="card s-lg red"><span class="rank">2</span><span class="suit">♦</span></div>
     </div>
-    <div class="caption">纯白卡身 · 粗体无衬线点数 · 花色在点数正下方 · 10 写作 T · 无纹理无描金</div>
+    <div class="caption">纯白卡身 · 花色在右上角 · 大号点数在左下角 · 10 写作 T · 无纹理无描金</div>
   </section>
 
   <div class="divider"></div>

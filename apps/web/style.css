@@ -707,8 +707,8 @@ aside {
 .card {
   position: relative;
   display: inline-flex;
-  flex-direction: column;
-  align-items: flex-start;
+  align-items: flex-end;
+  justify-content: flex-start;
   isolation: isolate;
   overflow: hidden;
   background: #fbfaf7;
@@ -717,28 +717,31 @@ aside {
   color: #17171a;
   text-align: left;
   border-radius: 11% / 8%;
-  padding: 7.5% 0 0 10%;
+  padding: 0 0 0 5%;
   container-type: inline-size;
   animation: deal 0.3s ease-out backwards;
 }
 .card.red {
   color: #e03a3a;
 }
+/* 点数：左下角，大字号 */
 .card b {
-  display: block;
   font-family:
     -apple-system, BlinkMacSystemFont, "Helvetica Neue", "PingFang SC", Arial,
     sans-serif;
-  font-size: 52cqw;
+  font-size: 78cqw;
   font-weight: 800;
-  line-height: 0.9;
-  letter-spacing: -0.03em;
-}
-.card i {
-  font-style: normal;
-  font-size: 23cqw;
   line-height: 1;
-  margin-top: 4.5cqw;
+  letter-spacing: -0.05em;
+}
+/* 花色：右上角 */
+.card i {
+  position: absolute;
+  right: 8%;
+  top: 4.5%;
+  font-style: normal;
+  font-size: 33cqw;
+  line-height: 1;
 }
 /* 不参与成牌 */
 .card.dim {

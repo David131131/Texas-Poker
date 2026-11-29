@@ -282,31 +282,30 @@ aside {
 }
 .table-rim {
   position: absolute;
-  inset: 14% 6.7% 13.5%;
+  inset: 5% 4% 5%;
   border-radius: 0;
   /* 花生形：两段椭圆的并集，宽处为双耳、中段内凹 */
   clip-path: url(#table-shape);
-  border: 1px solid #8f7652;
+  border: 1px solid #c9a870;
   box-sizing: border-box;
+  /* 包边：整圈都吃到光，不再是上半亮、下半黑 */
+  /* 暗铜主体，亮线只在边缘 */
   background: linear-gradient(
-    179deg,
-    #8d7a5d 0,
-    #7a6750 2%,
-    #5a4a38 7%,
-    #3a3026 20%,
-    #2a241d 50%,
-    #322a22 78%,
-    #4b3d2f 93%,
-    #231d18 100%
+    180deg,
+    #8a7455 0,
+    #75613f 18%,
+    #67543a 48%,
+    #6f5b41 78%,
+    #856f50 100%
   );
   /* 轮廓裁剪后 box-shadow 会被切掉，改用 drop-shadow 跟随剪影 */
   filter: drop-shadow(0 2px 0 #4a3a2b) drop-shadow(0 5px 0 #1d1712)
     drop-shadow(0 10px 9px #0009) drop-shadow(0 20px 24px #0007);
   box-shadow:
-    inset 0 0 0 1px #b9976a5c,
-    inset 0 2px 6px #cfb78e52,
-    inset 0 -3px 8px #00000080;
-  padding: 17px;
+    inset 0 0 0 2px #1b1510a6,
+    inset 0 2px 5px #ffe1b426,
+    inset 0 -2px 7px #0000008c;
+  padding: 20px;
 }
 /* 描边内侧的虚线：改用内阴影，才能贴合花生形轮廓 */
 .table-rim:before {
@@ -323,21 +322,22 @@ aside {
   overflow: hidden;
   border: 2px solid #241811;
   box-shadow:
+    inset 0 0 0 1px #8a6f4a8c,
     inset 0 5px 13px #14090799,
     0 0 0 1px #aa8c5f80;
   background:
     radial-gradient(ellipse at 44% 35%, #80504b8c, transparent 70%),
     repeating-linear-gradient(38deg, #e4aaa809 0 1px, transparent 1px 3px),
     repeating-linear-gradient(-38deg, #170b0b1f 0 1px, transparent 1px 3px),
-    radial-gradient(ellipse at 50% 45%, #683a3a 0%, #502729 68%, #2f1a1b 100%);
+    radial-gradient(ellipse at 50% 44%, #6f3d3d 0%, #552a2b 62%, #291516 100%);
 }
 .inlay {
   position: absolute;
-  inset: 8%;
+  inset: 4.5%;
   clip-path: url(#table-shape);
   box-shadow:
-    inset 0 0 0 1px #c093663d,
-    inset 0 0 0 4px #ce9c6b21;
+    inset 0 0 0 1px #d8bb8a8c,
+    inset 0 0 0 6px #ce9c6b1f;
 }
 .felt-stripe {
   position: absolute;

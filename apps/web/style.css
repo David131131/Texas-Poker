@@ -1046,7 +1046,7 @@ input[type="range"] {
     padding-bottom: 12px;
   }
 }
-/* 手机竖屏：容器比宽还高，花生形会被拉成"盾牌"，回退为椭圆 */
+/* 手机竖屏容器比宽还高，横向长椭圆会被拉成"盾牌"，窄屏回退为椭圆 */
 @media (max-width: 560px) {
   .table-rim,
   .table-rim:before,

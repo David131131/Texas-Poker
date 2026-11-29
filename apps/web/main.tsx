@@ -262,7 +262,7 @@ function Table({ g }: { g: Game }) {
       <svg className="shape-defs" width="0" height="0" aria-hidden="true">
         <defs>
           <clipPath id="table-shape" clipPathUnits="objectBoundingBox">
-            <path d="M0.5,0.227 A0.272,0.5 0 1,0 0.5,0.773 A0.272,0.5 0 1,0 0.5,0.227 Z" />
+            <path d="M0.227,0 C0.33,0 0.40,0.09 0.5,0.09 C0.60,0.09 0.67,0 0.773,0 A0.227,0.5 0 0,1 0.773,1 C0.67,1 0.60,0.91 0.5,0.91 C0.40,0.91 0.33,1 0.227,1 A0.227,0.5 0 0,1 0.227,0 Z" />
           </clipPath>
         </defs>
       </svg>
